@@ -4,6 +4,7 @@
 import {
     IdentityClient,
     IdentityClientReadOnly,
+    IotaDID,
     IotaDocument,
     Jwk,
     JwkMemStore,
@@ -11,6 +12,7 @@ import {
     KeyIdMemStore,
     MethodDigest,
     MethodScope,
+    OnChainIdentity,
     Storage,
     StorageSigner,
     Transaction,
@@ -178,4 +180,18 @@ export async function createDocumentForNetworkWithKey(
     await storage.keyIdStorage().insertKeyId(methodDigest, keyId);
 
     return [unpublished, method.id().fragment()!];
+}
+
+/**
+ * 獲取鏈上身份
+ * @param didUrl - DID URL
+ * @returns OnChainIdentity
+ */
+export async function getOnChainIdentity(identityClient: IdentityClient, iotaDID: IotaDID): Promise<OnChainIdentity> {
+    const identity = await identityClient.getIdentity(iotaDID.tag());
+    const onChainIdentity = identity.toFullFledged();
+    if (!onChainIdentity) {
+        throw new Error(`無法獲取鏈上身份: ${iotaDID.tag()}`);
+    }
+    return onChainIdentity;
 }
