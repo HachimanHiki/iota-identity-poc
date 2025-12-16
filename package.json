@@ -12,6 +12,7 @@
     "@iota/iota-sdk": "^1.9.0"
   },
   "devDependencies": {
+    "@types/node": "^25.0.2",
     "ts-node": "^10.9.2",
     "typescript": "~5.0.4"
   }
